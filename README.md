@@ -1,45 +1,49 @@
 # Frozen Studio
 
-Minecraft plugins for Frozen Studio servers.
+Minecraft plugins for Frozen Studio servers. Downloads are organized by plugin as separate GitHub releases; each release includes the `.jar` to install.
 
-## FrozenHomes
+## Plugin catalog
 
-FrozenHomes is a Paper plugin for saving, renaming, visiting, and deleting player homes through Minecraft dialogue screens or commands.
+### FrozenHomes
 
-### Features
+A Paper plugin for saving, renaming, visiting, and deleting player homes through Minecraft dialogue screens or commands.
 
-- Three home slots for each player by default; administrators can use the configured maximum.
-- Set a home from the dialogue, then rename, teleport to, or delete it.
-- Use home names with letters, numbers, spaces, underscores, or hyphens (up to 16 characters).
-- Teleports have a five-second countdown by default. Movement or damage cancels the countdown.
-- Configure countdown messages, sounds, success feedback, and what happens after setting a home.
-- Saved homes keep their slots when the plugin is updated.
+- Three home slots per player by default, with configurable limits.
+- Set, rename, visit, and delete homes.
+- Five-second teleport countdown by default; movement or damage cancels it.
+- Configure messages, sounds, success feedback, and dialogue behavior.
+- Paper 1.21.x and Paper 26.x. Paper 26.1+ requires Java 25.
 
-### Download and install
+**Download:** [FrozenHomes 1.5.0](https://github.com/Leim-svg/Frozen-Studio/releases/download/v1.5.0/FrozenHomes.jar)
 
-1. Download [FrozenHomes 1.5.0](https://github.com/Leim-svg/Frozen-Studio/releases/download/v1.5.0/FrozenHomes.jar) or get the [latest release](https://github.com/Leim-svg/Frozen-Studio/releases/latest).
-2. Put `FrozenHomes.jar` in your Minecraft server's `plugins` folder.
+**Commands:** `/home`, `/home <name>`, `/sethome [name]`, `/delhome <name>`, and `/home reload`. Aliases: `/homes`, `/deletehome`.
+
+**Permissions:** `frozenhome.use`, `frozenhome.limit.<number>`, `frozenhome.admin`, and `frozenhome.reload`.
+
+### FrozenRTP
+
+A Paper random-teleport plugin with a three-row menu for the Overworld, Nether, and End.
+
+- Configure each world's center, radius, minimum radius, and world name.
+- Default maximum radii: 5,000 blocks in the Overworld, 1,000 in the Nether, and 100 in the End.
+- Five-second teleport delay and ten-second cooldown by default.
+- Countdown cancels on movement or damage by default.
+- Paper API 1.21.4 and Java 21.
+
+**Download:** [FrozenRTP 1.0.0](https://github.com/Leim-svg/Frozen-Studio/releases/download/FrozenRTP-v1.0.0/FrozenRTP.jar)
+
+**Commands:** `/rtp` and `/rtp reload`. Aliases: `/randomteleport`, `/wild`.
+
+**Permissions:** `frozenrtp.use`, `frozenrtp.reload`, `frozenrtp.bypass.cooldown`, and `frozenrtp.bypass.delay`.
+
+### FrozenTS — Coming soon
+
+FrozenTS is planned for this hub. Its project files and feature details are not available here yet.
+
+## Install a plugin
+
+1. Download the `.jar` from that plugin's release link above.
+2. Place it in your Minecraft server's `plugins` folder.
 3. Restart the server.
 
-### Compatibility
-
-- Paper 1.21.x and Paper 26.x.
-- Paper 1.21.7 and newer use native dialogue screens. Earlier Paper 1.21 builds use clickable chat controls.
-- Compiled for Java 21 bytecode. Paper 26.1 and newer require Java 25.
-
-### Commands
-
-- `/home` — open the home dialogue (`/homes` is an alias).
-- `/home <name>` — teleport directly to a saved home.
-- `/sethome [name]` — save your current location.
-- `/delhome <name>` — delete a saved home (`/deletehome` is an alias).
-- `/home reload` — reload the plugin configuration and home data.
-
-### Permissions
-
-- `frozenhome.use` — use the home commands (enabled for everyone by default).
-- `frozenhome.limit.<number>` — set a player's home limit, such as `frozenhome.limit.10`.
-- `frozenhome.admin` — administrator access and the configured maximum home limit (operators by default).
-- `frozenhome.reload` — reload configuration and home data (operators by default).
-
-Edit `plugins/FrozenHome/config.yml` to change home limits, countdowns, dialogue behavior, sounds, and messages. Run `/home reload` to apply configuration changes without restarting.
+For a newer version, choose the release for the plugin you want; the repository's newest release may belong to a different plugin.
